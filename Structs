@@ -1,0 +1,114 @@
+// Faça o código fonte dos programas A, B da página 26 do livro Estudo dirigido deAlgoritmos. 
+// a) Os dados de entrada e saída deverão ser armazenados em um struct com várias colunas;
+// b) Deverá conter menu com switch case, funções para leitura dos dados de entrada e as respectivas funções para calcular os dados de saída; 
+// c) Tanto os dadosde entrada quando os dados de saída deverão ser armazenados dentro de structs.
+
+// a) Elaborar um programa de computador que efetue a leitura de quatro valores inteiros (variáveis A, B, C eD). Ao final o programa deve apresentar o resultado do produto (variável P) do primeiro com o terceiro valor, e o resultado da soma(variável S) do segundo com o quarto valor.
+// b) Ler o valor correspondente ao salário mensal (variável SM) de um trabalhador e também o valor do percentual de reajuste (variável PR) a ser atribuído. Apresentar o valor do novo salário (variável NS).
+
+#include <iostream>
+using namespace std;
+
+//-- exercicio a --
+
+struct valores{
+    int a, b, c, d;
+};
+
+struct resultado{
+    int p, s;
+};
+
+void lerValores(valores &v){
+    cout<<"\nInsira o valor de A: ";
+    cin>>v.a;
+
+    cout<<"Insira o valor de B: ";
+    cin>>v.b;
+
+    cout<<"Insira o valor de C: ";
+    cin>>v.c;
+
+    cout<<"Insira o valor de D: ";
+    cin>>v.d;
+}
+
+void calculo(valores &v, resultado &r){
+    r.p = v.a * v.c;
+    r.s = v.b + v.d;
+}
+
+void mostrarResultado(resultado &r){
+    cout<<"\nO resultado do produto de A e C é: "<< r.p;
+    cout<<"\nO resultado da soma de B e D: "<<r.s<<endl;
+}
+
+// -- exercicio b --
+
+struct salario{
+    float sm, pr;
+};
+
+struct novoSalario{
+    float ns;
+};
+
+void lerSalario(salario &s){
+    cout<<"\nInsira o valor do salario: ";
+    cin>>s.sm;
+
+    cout<<"Insira o percentual de reajuste: ";
+    cin>>s.pr;
+}
+
+void calcularNovoSalario(salario &s, novoSalario &n){
+    n.ns = s.sm +(s.sm * s.pr / 100); 
+}
+
+void mostrarNovoSalario(novoSalario &n){
+    cout<<"\nO salario depois do reajuste seria de: "<<n.ns<<endl;
+}
+
+// -- menu --
+
+int main(){
+    int opcao;
+
+    valores v;
+    resultado r;
+
+    salario s;
+    novoSalario n;
+
+    do{
+        cout<<"\n--- MENU ---\n";
+        cout<<"1 - Calculo de variaveis\n";
+        cout<<"2 - Calculo de reajuste salarial\n";
+        cout<<"0 - Sair\n";
+        cout<<"Insira sua opção: ";
+        cin>>opcao;
+
+        switch (opcao){
+            case 1:
+                lerValores(v);
+                calculo(v, r);
+                mostrarResultado(r);
+                break;
+        
+            case 2:
+                lerSalario(s);
+                calcularNovoSalario(s, n);
+                mostrarNovoSalario(n);
+                break;
+
+            case 0:
+                cout<<"Encerrando programa...";
+                break;
+
+            default:
+                    cout<<"Opção inválida, tente novamente.";
+        }
+    } while(opcao != 0);
+
+    return 0;
+}
